@@ -1,10 +1,10 @@
-import { Link } from 'react-router-dom';
-import { MenuItem } from '@components';
-import { Image } from '@profabric/react-components';
-import styled from 'styled-components';
-import { SidebarSearch } from '@app/components/sidebar-search/SidebarSearch';
-import i18n from '@app/utils/i18n';
-import { useAppSelector } from '@app/store/store';
+import { Link } from "react-router-dom";
+import { MenuItem } from "@components";
+import { Image } from "@profabric/react-components";
+import styled from "styled-components";
+import { SidebarSearch } from "@app/components/sidebar-search/SidebarSearch";
+import i18n from "@app/utils/i18n";
+import { useAppSelector } from "@app/store/store";
 
 export interface IMenuItem {
   name: string;
@@ -15,9 +15,9 @@ export interface IMenuItem {
 
 export const MENU: IMenuItem[] = [
   {
-    name: i18n.t('menusidebar.label.dashboard'),
-    icon: 'fas fa-tachometer-alt nav-icon',
-    path: '/',
+    name: i18n.t("menusidebar.label.dashboard"),
+    icon: "fas fa-tachometer-alt nav-icon",
+    path: "/",
   },
   // {
   //   name: i18n.t('menusidebar.label.blank'),
@@ -26,37 +26,37 @@ export const MENU: IMenuItem[] = [
   // },
   {
     name: "Consulta por Cliente",
-    icon: 'fas fa-wrench nav-icon',
-    path: '/consulta_clientes',
+    icon: "fas fa-wrench nav-icon",
+    path: "/consulta_clientes",
   },
   {
     name: "Consulta por Carteras",
-    icon: 'fas fa-wrench nav-icon',
-    path: '/consulta_carteras',
+    icon: "fas fa-wrench nav-icon",
+    path: "/consulta_carteras",
   },
   {
     name: "Parámetros Generales",
-    icon: 'fas fa-cogs nav-icon',
-    path: '/parametros_generales',
+    icon: "fas fa-cogs nav-icon",
+    path: "/parametros_generales",
   },
   {
     name: "Maestros",
-    icon: 'fas fa-book nav-icon',
+    icon: "fas fa-book nav-icon",
     children: [
       {
         name: "Tipos de eventos",
-        icon: 'fas fa-calendar-alt nav-icon',
-        path: '/tipos_eventos',
+        icon: "fas fa-calendar-alt nav-icon",
+        path: "/tipos_eventos",
       },
       {
         name: "Tipos de gestiones",
-        icon: 'fas fa-calendar-alt nav-icon',
-        path: '/tipos_gestiones',
+        icon: "fas fa-calendar-alt nav-icon",
+        path: "/tipos_gestiones",
       },
       {
         name: "Equitas de Clientes",
-        icon: 'fas fa-calendar-alt nav-icon',
-        path: '/etiquetas_clientes',
+        icon: "fas fa-calendar-alt nav-icon",
+        path: "/etiquetas_clientes",
       },
     ],
   },
@@ -84,8 +84,8 @@ export const MENU: IMenuItem[] = [
   // },
   {
     name: "Monitor de Asesores",
-    icon: 'fas fa-tasks nav-icon',
-    path: '/rendimiento_asesores',
+    icon: "fas fa-tasks nav-icon",
+    path: "/rendimiento_asesores",
   },
   // {
   //   name: "Campañas",
@@ -94,8 +94,8 @@ export const MENU: IMenuItem[] = [
   // },
   {
     name: "Calendario",
-    icon: 'fas fa-calendar-alt nav-icon',
-    path: '/calendario',
+    icon: "fas fa-calendar-alt nav-icon",
+    path: "/calendario",
   },
 ];
 
@@ -119,10 +119,13 @@ const MenuSidebar = () => {
   const menuChildIndent = useAppSelector((state) => state.ui.menuChildIndent);
 
   return (
-    <aside className={`main-sidebar elevation-4 ${sidebarSkin}`} style={{position: 'fixed', height: '100vh'}}>
+    <aside
+      className={`main-sidebar elevation-4 ${sidebarSkin}`}
+      style={{ position: "fixed", height: "100vh" }}
+    >
       <Link to="/" className="brand-link">
         <StyledBrandImage
-          src="\logoinversionesmotosycarros.png"
+          src="\logoEmpresa.png"
           alt="AdminLTE Logo"
           width={33}
           height={33}
@@ -143,7 +146,7 @@ const MenuSidebar = () => {
             />
           </div>
           <div className="info">
-            <Link to={'/profile'} className="d-block">
+            <Link to={"/profile"} className="d-block">
               {currentUser?.email}
             </Link>
           </div>
@@ -153,11 +156,11 @@ const MenuSidebar = () => {
           <SidebarSearch />
         </div>
 
-        <nav className="mt-2" style={{ overflowY: 'hidden' }}>
+        <nav className="mt-2" style={{ overflowY: "hidden" }}>
           <ul
             className={`nav nav-pills nav-sidebar flex-column${
-              menuItemFlat ? ' nav-flat' : ''
-            }${menuChildIndent ? ' nav-child-indent' : ''}`}
+              menuItemFlat ? " nav-flat" : ""
+            }${menuChildIndent ? " nav-child-indent" : ""}`}
             role="menu"
           >
             {MENU.map((menuItem: IMenuItem) => (
